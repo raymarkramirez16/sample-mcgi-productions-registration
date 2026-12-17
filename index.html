@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b2d"><meta name="description" content="MCGI Production event duty registration portal">
+  <title>MCGI Production | Event Duty Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="MCGI Productions home"><img class="brand-logo" src="assets/mcgi-productions-logo.png" alt="MCGI Productions"><span><b>MCGI PRODUCTIONS</b><small>EVENT SERVICE REGISTRATION</small></span></a>
+    <nav class="top-actions"><span class="status-dot"></span><span class="portal-label">MEMBER PORTAL</span><button id="themeToggle" class="icon-btn" aria-label="Toggle theme" title="Toggle light/dark theme"><span id="themeIcon">☾</span></button></nav>
+  </header>
+
+  <main class="shell">
+    <!-- HOME -->
+    <section id="homePage" class="page active">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> SERVICE • TEAMWORK • EXCELLENCE</div>
+          <h1>Every event<br>needs a <em>team.</em></h1>
+          <p class="hero-lead">Be part of the work behind every gathering. Register for upcoming MCGI Production events and let us know when you are available to serve.</p>
+          <div class="hero-actions"><button class="btn btn-primary" id="startRegistration">Register Now <span>↗</span></button><button class="btn btn-quiet" id="openCoordinator">Coordinator sign in <span>→</span></button></div>
+          <div class="hero-note"><span class="note-icon">✦</span><span>One team. One purpose. Ready to serve.</span></div>
+        </div>
+        <div class="hero-art" aria-label="MCGI Productions team at work">
+          <div class="hero-image-frame"><img src="assets/production-team-hero.png" alt="MCGI Productions team working with cameras, headsets, drone equipment and audio-video consoles"></div>
+          <div class="hero-image-caption"><span class="caption-dot"></span> UNITED IN SERVICE</div>
+        </div>
+      </div>
+      <div class="home-bottom"><div><span class="bottom-label">HOW IT WORKS</span><p>Share your details, choose an event, and you're on the list.</p></div><div class="step-mini"><span>01</span><b>Your details</b></div><div class="step-mini"><span>02</span><b>Choose event</b></div><div class="step-mini"><span>03</span><b>Confirmation</b></div></div>
+    </section>
+
+    <!-- MEMBER: DETAILS -->
+    <section id="memberDetailsPage" class="page narrow-page">
+      <button class="back-link" data-go="home">← Back to home</button>
+      <div class="form-heading"><div class="eyebrow">MEMBER REGISTRATION <span class="step-count">01 / 03</span></div><h2>Let's get to<br><em>know you.</em></h2><p>Ilagay ang inyong pangalan at tamang mobile number upang makita ang mga bukas na gawain.</p></div>
+      <form id="memberDetailsForm" class="panel form-panel" novalidate>
+        <label for="memberName">Buong pangalan</label><input id="memberName" name="name" type="text" maxlength="100" placeholder="e.g. Juan Dela Cruz" autocomplete="name" required>
+        <div class="field-between"><label for="memberPhone">Mobile number</label><span class="field-hint">11 digits • starts with 09</span></div>
+        <div class="phone-wrap"><span>🇵🇭 +63</span><input id="memberPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" placeholder="09XXXXXXXXX" pattern="09[0-9]{9}" required></div>
+        <div id="phoneError" class="field-error" aria-live="polite">Enter a valid 11-digit number beginning with 09.</div>
+        <button class="btn btn-primary btn-full" type="submit">Continue to events <span>→</span></button>
+        <p class="privacy-note">Your details will be used only for production event coordination.</p>
+      </form>
+    </section>
+
+    <!-- MEMBER: EVENTS -->
+    <section id="memberEventsPage" class="page wide-page">
+      <button class="back-link" data-go="memberDetails">← Back to your details</button>
+      <div class="form-heading row-heading"><div><div class="eyebrow">MEMBER REGISTRATION <span class="step-count">02 / 03</span></div><h2>Choose where<br>you can <em>serve.</em></h2><p id="welcomeMember">Piliin ang mga gawain na maaari ninyong salihan.</p></div><div class="selection-count"><b id="selectedCount">0</b><span>selected</span></div></div>
+      <form id="eventSelectionForm"><div id="eventChoices" class="event-grid"></div><div id="noEvents" class="empty-state hidden"><div class="empty-icon">✦</div><h3>No events are open right now</h3><p>Please check again later or contact your coordinator.</p></div><div class="form-footer"><span class="field-hint">You may select more than one event.</span><button class="btn btn-primary" type="submit" id="submitRegistration">Submit registration <span>→</span></button></div></form>
+    </section>
+
+    <!-- MEMBER: THANK YOU -->
+    <section id="successPage" class="page narrow-page success-page">
+      <div class="success-emblem"><span>✓</span></div><div class="eyebrow centered">REGISTRATION RECEIVED <span class="step-count">03 / 03</span></div>
+      <h2>Kitakits,<br><em>Kapatid!</em></h2><p class="success-message">Salamat po sa Dios!</p><p class="success-detail">Your response has been recorded. Thank you for your willingness to serve.</p>
+      <div id="successSummary" class="panel summary-panel"></div>
+      <aside class="service-reminders" aria-label="Service reminders">
+        <div class="reminder-heading"><span class="reminder-mark">✦</span><h3>Reminders for your duty</h3></div>
+        <ul><li>Wear your proper MCGI Productions uniform.</li><li>Wear appropriate and presentable shoes.</li><li>Arrive on time and be ready to serve.</li></ul>
+        <blockquote>“Datapuwa't gawin ninyong may karapatan at may kaayusan ang lahat ng mga bagay.”<cite>— 1 Corinto 14:40 (ADB)</cite></blockquote>
+      </aside>
+      <button class="btn btn-primary btn-full" id="registerAnother">Register another response <span>↻</span></button><button class="text-button" data-go="home">Back to home</button>
+    </section>
+
+    <!-- COORDINATOR LOGIN -->
+    <section id="coordinatorLoginPage" class="page narrow-page">
+      <button class="back-link" data-go="home">← Back to home</button>
+      <div class="login-brand"><img class="login-logo" src="assets/mcgi-productions-logo.png" alt="MCGI Productions"><span class="eyebrow">COORDINATOR ACCESS</span></div>
+      <div class="form-heading"><h2>Welcome<br><em>back.</em></h2><p>Sign in to manage events and view member registrations.</p></div>
+      <form id="coordinatorLoginForm" class="panel form-panel" novalidate>
+        <label for="coordName">Coordinator full name</label><input id="coordName" type="text" placeholder="Enter your full name" autocomplete="name" required>
+        <label for="coordPhone">Mobile number</label><input id="coordPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="09XXXXXXXXX" pattern="09[0-9]{9}" autocomplete="tel-national" required>
+        <div id="loginError" class="field-error" aria-live="polite">Coordinator details do not match.</div>
+        <button class="btn btn-primary btn-full" type="submit">Log in to dashboard <span>→</span></button>
+        <p class="privacy-note">Para lamang sa mga itinalagang production coordinator.</p>
+      </form>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboardPage" class="page dashboard-page">
+      <div class="dashboard-head"><div><div class="eyebrow">COORDINATOR WORKSPACE</div><h2>Good day,<br><em id="coordinatorGreeting">Coordinator.</em></h2><p>Pamahalaan ang mga gawain at tingnan ang mga tugon ng mga kapatid.</p></div><button class="btn btn-outline" id="logoutButton">Log out ↗</button></div>
+      <div class="stats-grid"><article class="stat-card"><span class="stat-icon">▦</span><span class="stat-label">Total registrations</span><b id="statRegistrations">0</b><small>All submitted responses</small></article><article class="stat-card"><span class="stat-icon">◷</span><span class="stat-label">Open events</span><b id="statOpenEvents">0</b><small>Accepting registrations</small></article><article class="stat-card"><span class="stat-icon">♙</span><span class="stat-label">Registered members</span><b id="statMembers">0</b><small>Unique mobile numbers</small></article></div>
+      <div class="dashboard-tabs"><button class="tab-btn active" data-tab="responses">Registrations</button><button class="tab-btn" data-tab="events">Manage events</button></div>
+      <div id="responsesTab" class="tab-content active"><div class="section-head"><div><h3>Mga nagparehistro</h3><p>Tingnan ang mga kapatid na pumili sa bawat gawain.</p></div><button class="btn btn-outline btn-small" id="exportCsv">↓ Export CSV</button></div><div class="filter-row"><input id="responseSearch" type="search" placeholder="Search name or mobile number..."><select id="eventFilter"><option value="all">All events</option></select></div><div class="table-wrap"><table><thead><tr><th>Member</th><th>Mobile number</th><th>Selected event(s)</th><th>Date registered</th></tr></thead><tbody id="responsesBody"><tr><td colspan="4" class="table-empty">No registrations yet.</td></tr></tbody></table></div></div>
+      <div id="eventsTab" class="tab-content"><div class="section-head"><div><h3>Mga gawain</h3><p>Ang mga event na idaragdag dito lamang ang makikita sa registration.</p></div></div><form id="eventForm" class="panel event-form"><input type="hidden" id="editingEventId"><div class="event-form-grid"><div class="field-span"><label for="eventName">Event name</label><input id="eventName" required maxlength="100" placeholder="e.g. Special Gathering 2026"></div><div><label for="eventDate">Event date</label><input id="eventDate" type="date" required></div><div><label for="eventVenue">Venue</label><input id="eventVenue" required maxlength="120" placeholder="Event venue"></div><div><label for="eventSlots">Available slots</label><input id="eventSlots" type="number" min="1" max="10000" required placeholder="e.g. 50"></div><div><label for="eventStatus">Registration status</label><select id="eventStatus"><option value="open">Open</option><option value="closed">Closed</option></select></div><div class="field-span"><label for="eventDescription">Short description (optional)</label><textarea id="eventDescription" rows="2" maxlength="240" placeholder="Brief event details..."></textarea></div></div><div class="event-form-actions"><button type="button" class="btn btn-quiet btn-small hidden" id="cancelEdit">Cancel edit</button><button class="btn btn-primary btn-small" type="submit" id="saveEventButton">Add event <span>＋</span></button></div></form><div id="managedEvents" class="managed-events"></div></div>
+      <div class="demo-banner"><span>ⓘ</span><p><b>Demo mode:</b> data is saved in this browser only. Connect a shared database before collecting real member information or using this portal across devices.</p></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>MCGI PRODUCTIONS</span><span>Paglilingkod nang may kaayusan.</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body></html>
